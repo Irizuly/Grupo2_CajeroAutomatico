@@ -2,7 +2,7 @@ package cajero.pkg2;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Cajero2 {
+public class CajeroAutomatico {
 static double saldo = 1000000;
 
 public static ArrayList<String> registros = new ArrayList<>();
