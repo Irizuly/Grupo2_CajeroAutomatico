@@ -1,0 +1,129 @@
+Función Mostrar(saldo)
+Escribir "Su saldo actual es: ", saldo
+FinFunción
+
+
+Función Retirar(saldo Por Referencia, registros, contador Por Referencia)
+Definir monto Como Real
+
+Escribir "Ingrese el monto a retirar:"
+Leer monto
+
+Si monto <= saldo Entonces
+	saldo <- saldo - monto
+	
+	contador <- contador + 1
+	registros[contador] <- "Tipo de transaccion: Retiro - Valor: " + ConvertirATexto(monto)
+	
+	Escribir "Tu saldo actual es: ", saldo
+SiNo
+	Escribir "Fondos insuficientes"
+FinSi
+FinFunción
+
+
+Función Consignar(saldo Por Referencia, registros, contador Por Referencia)
+Definir cuenta, micuenta Como Entero
+Definir monto Como Real
+
+micuenta <- 13600
+
+Escribir "Ingrese el numero de cuenta:"
+Leer cuenta
+
+Escribir "Ingrese el monto a consignar:"
+Leer monto
+
+Si cuenta = micuenta Entonces
+	
+	Si monto > 0 Entonces
+		saldo <- saldo + monto
+		
+		contador <- contador + 1
+		registros[contador] <- "Tipo de transaccion: Consignacion - Valor: " + ConvertirATexto(monto)
+		
+		Escribir "Tu saldo actual es: ", saldo
+	SiNo
+		Escribir "No se puede continuar con la transaccion"
+	FinSi
+	
+SiNo
+	
+	Si monto > 0 Entonces
+		saldo <- saldo - monto
+		
+		contador <- contador + 1
+		registros[contador] <- "Tipo de transaccion: Consignacion a la cuenta: " + ConvertirATexto(cuenta) + " - Valor: " + ConvertirATexto(monto)
+		
+		Escribir "Tu saldo actual es: ", saldo
+	SiNo
+		Escribir "Transaccion invalida"
+	FinSi
+	
+FinSi
+FinFunción
+
+
+Función Historial(registros, contador)
+Definir i Como Entero
+
+Si contador = 0 Entonces
+	Escribir "No hay registros."
+SiNo
+	Escribir "===== HISTORIAL ====="
+	
+	Para i <- 1 Hasta contador Hacer
+		Escribir registros[i]
+	FinPara
+FinSi
+FinFunción
+
+
+Algoritmo CajeroAutomaticoGrupo2
+	
+	Definir saldo Como Real
+	Definir opcion Como Entero
+	Definir contador Como Entero
+	Definir registros Como Cadena
+	
+	Dimension registros(100)
+	
+	saldo <- 1000000
+	contador <- 0
+	
+	Repetir
+		
+		Escribir "=== MENU ==="
+		Escribir "1. Consultar saldo"
+		Escribir "2. Retirar saldo"
+		Escribir "3. Consignar saldo"
+		Escribir "4. Mostrar historial"
+		Escribir "5. Salir"
+		Escribir "Ingrese la opcion:"
+		Leer opcion
+		
+		Segun opcion Hacer
+			
+			1:
+				Mostrar(saldo)
+				
+			2:
+				Retirar(saldo, registros, contador)
+				
+			3:
+				Consignar(saldo, registros, contador)
+				
+			4:
+				Historial(registros, contador)
+				
+			5:
+				Escribir "Programa finalizado"
+				
+			De Otro Modo:
+				Escribir "Opcion invalida"
+				
+		FinSegun
+		
+	Hasta Que opcion = 5
+	
+FinAlgoritmo
